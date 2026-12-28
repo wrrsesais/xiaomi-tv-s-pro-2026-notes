@@ -1,6 +1,6 @@
-# 冻结清单与去广告/遥测说明
+# 冻结的 14 个包
 
-在 `MiTV-MFFU0 / OS4.0.11.0.UFFMATV` 上实测的 14 个包，全部用：
+以下是我在 `MiTV-MFFU0 / OS4.0.11.0.UFFMATV` 上冻结的 14 个包，全部用：
 
 ```text
 adb shell pm disable-user --user 0 <包名>
@@ -67,7 +67,7 @@ adb shell pm disable-user --user 0 <包名>
 
 - 在应用商店里**手动更新**某个 App 后，可能重新启用该系统组件，请复查；
 - 系统 OTA 升级后也可能恢复默认状态，请重新检查/运行 `scripts/setup.ps1`；
-- 想彻底验证可以按 [README 的检查步骤](../README.md#3-重启后复检) 操作。
+- 想确认状态可以直接运行 [scripts/check-tv.ps1](../scripts/check-tv.ps1)。
 
 ## 冻结 / 解冻
 

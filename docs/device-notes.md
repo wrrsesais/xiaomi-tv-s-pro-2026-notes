@@ -1,6 +1,6 @@
-# 设备实测笔记：显示、HDR 模式、屏保与待机
+# 设备笔记：显示、HDR、屏保和待机
 
-适用：`MiTV-MFFU0`（小米电视 S Pro 2026 / `finch`），Android 14（SDK 34），固件 `OS4.0.11.0.UFFMATV`。其它固件可能行为不同。
+以下是我在这台 `MiTV-MFFU0`（小米电视 S Pro 2026 / `finch`，Android 14 / SDK 34，固件 `OS4.0.11.0.UFFMATV`）上的实测。其它固件可能不一样。
 
 ## 显示：UI 是 1080p，视频是 4K
 
