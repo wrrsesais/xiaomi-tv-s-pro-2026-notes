@@ -66,7 +66,8 @@ adb -s <TV_IP>:5555 shell am start -n app.orchard.tv/.MainActivity
 - 换样式的入口（实测）：`adb shell am broadcast -a com.xiaomi.mitv.hyper.screensaver.action.START_SAVER_EDIT -n com.xiaomi.mitv.hyper.screensaver/.receiver.MainReceiver`，电视进入编辑页后按「上 → 右×4 选时光 → 下 → 右×3 到晨峰 → 确认」。
 - Aerial 的屏保只对 Aerial 前台负责。退出播放后按主页键回 Aerial 再离开，闲置时就会是 Aerial Photos；如果停在爆米花的退出确认页或主界面，Aerial 在后台，2 分钟后归小米屏保管。
 - Aerial 的屏保计时可能被弹窗/切换 App 的暂停/恢复重置；如果被重置得比系统 2 分钟计时晚，系统的小米屏保可能先出现。回到 Aerial 首页不动即可再次由 Aerial 接管。
-- **不要冻结 / 卸载小米 AOD / Hyper 屏保组件**：`com.xiaomi.mitv.aod.screensaver`、`com.xiaomi.mitv.hyper.screensaver`。它们关系到短按电源键息屏链路（另有 `aod_current_pattern_id` 需为 107/108 等条件）；禁用可能让电源键失效。
+- **电源键**：我把小米系统里的短按电源键动作设成了**关机**：`mitv.short.power.action=2`、`short_power_action_view_id=2`。`0` 是息屏（小爱音箱模式，能继续语音/投屏），`1` 是待机，`2` 是关机（关闭运行程序）。改回 `0` 就恢复短按息屏；系统没有单独的“长按关机”配置。
+- **不要冻结 / 卸载小米 AOD / Hyper 屏保组件**：`com.xiaomi.mitv.aod.screensaver`、`com.xiaomi.mitv.hyper.screensaver`。它们关系到息屏模式（动作 `0`）的链路（另有 `aod_current_pattern_id` 需为 107/108 等条件）；禁用可能让息屏失效。
 
 ### 待机 / 深睡
 

@@ -166,7 +166,9 @@ if (-not $SkipSettings) {
     $settings = @(
         @("system", "str_killbackgroud_pkg_white_list", "app.orchard.tv"),
         @("system", "screen_saver_timeout", "120000"),
-        @("system", "mitv.short.power.action", "0"),
+        # Power key: 0 = screen off (XiaoAI mode), 1 = standby, 2 = shutdown.
+        @("system", "mitv.short.power.action", "2"),
+        @("system", "short_power_action_view_id", "2"),
         @("global", "picture_auto_switch", "0")
     )
     foreach ($s in $settings) {
