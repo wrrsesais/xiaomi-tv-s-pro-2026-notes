@@ -62,7 +62,9 @@ adb -s <TV_IP>:5555 shell am start -n app.orchard.tv/.MainActivity
 ### 屏保
 
 - 系统 `settings get system screen_saver_timeout` 为 `120000`（2 分钟）。Aerial 会读取它并在约 **105 秒** 后启动自家 Photos 屏保（前提：Aerial 在前台且保持空闲；实测日志 `screensaver starts (Photos)`）。
-- 如果停在**其它 App**（例如网易爆米花暂停）闲置，2 分钟后会出现 **小米自带屏保**（画报/广告）。Aerial 的屏保只对 Aerial 前台负责，这是正常行为。
+- 如果停在**其它 App**（例如网易爆米花）闲置，2 分钟后仍是 **小米自带屏保**。我把它从默认画报（`screensaver_id=0`，带广告）换成了「时光 → 晨峰」纯时钟（`screensaver_id=155`），实际在爆米花首页闲置 130 秒后显示的是时钟，没有广告。
+- 换样式的入口（实测）：`adb shell am broadcast -a com.xiaomi.mitv.hyper.screensaver.action.START_SAVER_EDIT -n com.xiaomi.mitv.hyper.screensaver/.receiver.MainReceiver`，电视进入编辑页后按「上 → 右×4 选时光 → 下 → 右×3 到晨峰 → 确认」。
+- Aerial 的屏保只对 Aerial 前台负责。退出播放后按主页键回 Aerial 再离开，闲置时就会是 Aerial Photos；如果停在爆米花的退出确认页或主界面，Aerial 在后台，2 分钟后归小米屏保管。
 - Aerial 的屏保计时可能被弹窗/切换 App 的暂停/恢复重置；如果被重置得比系统 2 分钟计时晚，系统的小米屏保可能先出现。回到 Aerial 首页不动即可再次由 Aerial 接管。
 - **不要冻结 / 卸载小米 AOD / Hyper 屏保组件**：`com.xiaomi.mitv.aod.screensaver`、`com.xiaomi.mitv.hyper.screensaver`。它们关系到短按电源键息屏链路（另有 `aod_current_pattern_id` 需为 107/108 等条件）；禁用可能让电源键失效。
 

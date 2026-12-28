@@ -10,6 +10,7 @@
 - **画面**：SDR 用 Filmmaker Mode；HDR10、Dolby Vision P5/P8.1 会自动切到对应的 Filmmaker。HDR10+ 和 HDR Vivid 没有 Filmmaker，详见 [docs/device-notes.md](docs/device-notes.md)。
 - **动画与 UI**：动画保持系统默认。Aerial 强制 4K UI 试过，掉到 23–30fps，已经改回 1080p。Android UI 本身是 1080p，视频仍可 4K。
 - **待机**：只把 `app.orchard.tv` 加进了 `str_killbackgroud_pkg_white_list`，`disable_back_home_whitelist` 没设。管电源键息屏的小米屏保组件都留着。
+- **屏保**：Aerial 首页闲置约 105 秒后进自家的 Photos 屏保；停在其它 App 里 2 分钟后还是小米自带屏保，我把它从默认画报换成了「晨峰」时钟（`screensaver_id=155`），不再弹画报广告。
 - **App**：装了 Aerial TV、网易爆米花 TV、Nova、电视直播、SmartTube、Moonlight、Jellyfin、Kodi、SimpleLive TV。版本和官方下载地址见 [docs/apps.md](docs/apps.md)；仓库不放 APK。
 - **其他没动的**：原厂桌面、小爱、投屏、输入法、系统核心组件都保留。
 
