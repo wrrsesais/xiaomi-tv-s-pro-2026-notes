@@ -8,7 +8,7 @@ adb shell pm disable-user --user 0 <包名>
 
 **只冻结不卸载**：系统分区和 App 数据都还在，随时可以恢复。
 
-> ⚠️ 重要：禁用/启用后请等待 **至少 30 秒** 再重启电视。小米固件写包状态有延迟，重启太快会让刚做的更改丢失（本指南作者实测：第二批 4 个包第一次重启后恢复启用，等 30 秒重新冻结后才持久化）。
+> ⚠️ 重要：禁用/启用后请等待 **至少 30 秒** 再重启电视。小米固件写包状态有延迟，重启太快会让刚做的更改丢失（我自己实测：第二批 4 个包第一次重启后恢复启用，等 30 秒重新冻结后才持久化）。
 
 ## 14 个包
 
@@ -33,7 +33,7 @@ adb shell pm disable-user --user 0 <包名>
 
 ## 关键保留包（不要冻结）
 
-以下组件关系到 Aerial 守护、输入、网络、投屏、电源键等关键功能，本指南没有动它们，也不建议你动：
+以下组件关系到 Aerial 守护、输入、网络、投屏、电源键等关键功能，我没有动它们，也不建议你动：
 
 - 桌面/系统：`com.mitv.tvhome`（原桌面）、`com.xiaomi.mitv.settings`、`com.xiaomi.mitv.tvplayer`（信号源/HDMI）、`com.xiaomi.mitv.smartpanel`、`com.xiaomi.mitv.mediaexplorer`
 - 语音/遥控：`com.xiaomi.voicecontrol`、`com.xiaomi.wakeupservice`、`com.xiaomi.mitv.tvmanager`、`com.aios.osbot.tv`、`com.mi.bluetooth`
@@ -45,7 +45,7 @@ adb shell pm disable-user --user 0 <包名>
 - 指示灯：`com.mitv.overseaservice`
 - 其他：`com.sohu.inputmethod.sogou.tv`（输入法）、`com.mediatek.*`、`mitv.service`、`com.android.*` 核心组件
 
-> 关于电源键：在 MFFU0 上，短按电源键息屏的链路依赖 PatchWall + AOD 屏保组件（`com.xiaomi.mitv.aod.screensaver` / `com.xiaomi.mitv.hyper.screensaver`）以及 `aod_current_pattern_id` 为 107/108。禁用这两个包可能让电源键失效，所以本指南保留它们。
+> 关于电源键：在 MFFU0 上，短按电源键息屏的链路依赖 PatchWall + AOD 屏保组件（`com.xiaomi.mitv.aod.screensaver` / `com.xiaomi.mitv.hyper.screensaver`）以及 `aod_current_pattern_id` 为 107/108。禁用这两个包可能让电源键失效，所以我保留了它们。
 
 ## 应用商店自动更新：最大的坑
 
@@ -100,7 +100,7 @@ adb shell pm list packages -d
 
 一般等 30 秒后再用遥控器重启电视。
 
-## 可选但本指南没有冻结的包
+## 可选但我没有冻结的包
 
 这些不是遥测，是否冻结取决于你是否使用对应功能：
 

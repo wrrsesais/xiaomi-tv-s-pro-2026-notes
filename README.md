@@ -1,8 +1,8 @@
-# 小米电视 S Pro 2026（MiTV-MFFU0）改造指南
+# 小米电视 S Pro 2026：到手后的设置与个人记录
 
-记录我在一台 **小米电视 S Pro 2026** 上做的软件改造：用 [Aerial TV](https://github.com/pengchujin/aerial-tv) 替换原厂桌面、冻结 14 个遥测/广告/预装包、开启 Filmmaker Mode，并实测了 SDR / HDR10 / Dolby Vision 等格式的表现。附带可逆脚本和踩坑记录。
+这是一份个人记录：我在一台 **小米电视 S Pro 2026** 上调整了桌面、预装包和画面模式——用 [Aerial TV](https://github.com/pengchujin/aerial-tv) 接管桌面（原厂桌面仍保留），冻结 14 个遥测/广告/预装包，开启 Filmmaker Mode，并实测了 SDR / HDR10 / Dolby Vision 的表现。可逆脚本和踩过的坑也一并记在这里。
 
-> **免责声明**：非官方项目，与小米、Aerial TV 及各 App 作者无关。所有操作只在下面这台实机、这个固件上验证过；不同型号、固件版本、地区固件可能有差异。照做风险自负；脚本/命令都是可逆的，但请先读完文档并确认自己能承受折腾成本。
+> **说明**：这份记录不是官方教程，与小米、Aerial TV 及各 App 作者无关。所有操作只在我这台实机、这个固件上验证过；不同型号、固件版本或地区可能有差异。照着做风险自负；脚本和命令都是可逆的，但请先读完文档，并确认自己能接受折腾的成本。
 
 ## 实测设备
 
@@ -17,7 +17,7 @@
 
 > 文中的 `<TV_IP>` 是电视的局域网 IP（例如 `adb connect <TV_IP>:5555`）；请换成你自己的电视地址。本仓库不包含任何个人网络或设备标识信息。
 
-## 我做了什么
+## 我做了哪些设置
 
 1. **更换桌面**：安装并配置 **Aerial TV 2.38**，通过无障碍服务 `HomeGuardService` 接管主页键；开启 `KEEP_ADB`，重启后 ADB 仍在。没有停用系统原桌面。
 2. **冻结 14 个包**：用 `pm disable-user --user 0` 冻结遥测、统计、云控、推广、商城、游戏 SDK 等非必要包。**只冻结不卸载**，随时可 `pm enable` 恢复。清单见 [docs/debloat.md](docs/debloat.md)。
@@ -44,7 +44,7 @@
    └─ unfreeze.ps1      # 一键解冻 14 个包
 ```
 
-## 快速开始
+## 设置步骤备忘
 
 ### 0. 准备
 
@@ -61,7 +61,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\check-tv.ps1 -
 
 它会打印机型、固件、Aerial 版本、HomeGuard 状态、已冻结包列表、关键系统设置、App 版本、存储/内存。只读，不改任何东西。
 
-### 2. 一键安装 Aerial 并应用本指南设置
+### 2. 一键应用我的设置（安装 Aerial、写入配置、冻结包）
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup.ps1 -TvIp <TV_IP>
@@ -115,7 +115,7 @@ adb -s <TV_IP>:5555 shell settings delete system str_killbackgroud_pkg_white_lis
 - **HDR10+ 和 HDR Vivid 不走 Filmmaker**：HDR10+ 只有 HDR10+ 自身模式；HDR Vivid 只有 HDR Vivid / HDR Vivid 自定义。固件里没有给它们 Filmmaker 选项，手动强设也不能持久。详见 [docs/device-notes.md](docs/device-notes.md)。
 - **Aerial UI 是 1080p，电影画面是 4K**：电视的 Android UI 层只有 1080p；视频走独立视频层，流媒体/本地播放的 4K 电影不受 UI 分辨率限制。强制 4K UI 实测会掉到约 23–30fps，不建议。
 - **不要冻结原厂桌面和小米屏保/AOD 包**：原桌面（`com.mitv.tvhome`）是 Aerial 守护接管的关键；`com.xiaomi.mitv.aod.screensaver` 和 `com.xiaomi.mitv.hyper.screensaver` 关系到这台电视的短按电源键息屏。
-- **冻结后至少等 30 秒再重启**：小米的包状态写入是延迟的，重启太快会丢失刚冻结的状态（本指南作者实测踩坑）。
+- **冻结后至少等 30 秒再重启**：小米的包状态写入是延迟的，重启太快会丢失刚冻结的状态（我自己实测踩过这个坑）。
 - **关闭应用商店自动更新**：开了自动更新时，应用商店会更新 `com.miui.tv.analytics`、`com.xiaomi.mitv.shop`、`com.miui.hybrid.tv` 等组件，把它们恢复成启用状态，并自动安装 `com.mitv.shoplugin`。关闭两个更新开关后就不会发生；手动更新 App 或系统 OTA 后请复查冻结清单。
 - **ADB 安全**：本机型 `ro.adb.secure=0` 且开启 KEEP_ADB，局域网内任意设备都可以免授权连接调试。只建议在可信的家庭网络使用，不要把 5555 端口暴露到公网。
 - **动画保持默认**，没有做加速；Aerial 的强制 4K UI 只是实验，已经回退。

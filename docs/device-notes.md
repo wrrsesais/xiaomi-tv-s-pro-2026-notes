@@ -68,12 +68,12 @@ adb -s <TV_IP>:5555 shell am start -n app.orchard.tv/.MainActivity
 
 ### 待机 / 深睡
 
-- 深睡 STR 清理后台时，系统按包名强杀第三方 App，但会跳过 `Settings.System` 的 `str_killbackgroud_pkg_white_list`（逗号分隔，仅在开机时读取）。本指南设置：
+- 深睡 STR 清理后台时，系统按包名强杀第三方 App，但会跳过 `Settings.System` 的 `str_killbackgroud_pkg_white_list`（逗号分隔，仅在开机时读取）。我的设置：
   ```powershell
   adb shell settings put system str_killbackgroud_pkg_white_list app.orchard.tv
   ```
   设置后需要重启一次才加载。
-- 非 STR 待机路径（`disable_back_home_whitelist`）本指南**没有设置**。如果你遇到待机唤醒先闪小米桌面、或第三方 App 待机被杀，可以选设：
+- 非 STR 待机路径（`disable_back_home_whitelist`）我**没有设置**。如果你遇到待机唤醒先闪小米桌面、或第三方 App 待机被杀，可以选设：
   ```powershell
   adb shell settings put global disable_back_home_whitelist disable
   # 还原
@@ -86,6 +86,6 @@ adb -s <TV_IP>:5555 shell am start -n app.orchard.tv/.MainActivity
 - **开机先显示 PatchWall 几秒**：小米固件会先启动原桌面，延迟数秒才允许第三方进程启动，Aerial 守护随后接管。这是固件行为，无法靠停用原桌面来消除（停用原桌面容易黑屏，不建议）。官方 Aerial 设备笔记也这样记录。
 - **快速连按主页键**：Aerial 把“连按两下主页键”当作“打开最近任务”；连续快速按会触发这个逻辑，可能短暂露出 PatchWall 或小米屏保，甚至把 Aerial 切到后台。正常速度单按没问题。这是 Aerial 在小米固件上的已知限制，官方文档也提过“疯狂连按主页键会闪一下 PatchWall”。
 - **Aerial 不解析为系统 HOME**：`cmd package resolve-activity ... HOME` 仍返回 `com.mitv.tvhome/.MainActivityUserMode` 是正常现象，由无障碍守护接管；不要因此去停用 `com.mitv.tvhome`。
-- **Aerial 官方对 MFFU0 的待机唤醒没有单独验证**；本指南也没有做深睡唤醒的完整测试，只验证了开机、重启、屏保与基本播放。
-- **动画速度**：本指南不改系统动画（保持 `window_animation_scale=1.0`、`animator_duration_scale=1.0`、`transition_animation_scale=0.0`；过渡动画 0.0 是实测机器原有值）。强制 4K UI 与动画加速都不建议。
+- **Aerial 官方对 MFFU0 的待机唤醒没有单独验证**；我也没有做深睡唤醒的完整测试，只验证了开机、重启、屏保与基本播放。
+- **动画速度**：我没有改系统动画（保持 `window_animation_scale=1.0`、`animator_duration_scale=1.0`、`transition_animation_scale=0.0`；过渡动画 0.0 是实测机器原有值）。强制 4K UI 与动画加速都不建议。
 - **ADB 安全**：实机 `ro.adb.secure=0`，ADB 开着时同局域网任何设备都可连接执行 shell，且 `KEEP_ADB` 会保持 ADB 常开。请只在可信家庭网络使用，不要把 5555 端口映射到公网。
