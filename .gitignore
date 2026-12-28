@@ -1,0 +1,19 @@
+# local downloads (APKs etc.)
+downloads/
+apks/
+*.apk
+*.aab
+*.zip
+
+# logs / binaries / private dumps - never commit by accident
+*.log
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.xml
+*.txt
+!LICENSE
+.env
+backup/
+tv-backup/
